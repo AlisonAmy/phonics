@@ -140,7 +140,7 @@ const call=WEB?async(...a)=>{const r=await fetch('https://script.google.com/macr
 let sent='',busy=false,timer,state='';
 const body=()=>JSON.stringify({done:S.done,words:S.words,last:S.last});
 function tell(t){state=t;const e=$('#net');if(e)e.textContent=t}
-async function push(){if(!WEB||busy)return;clearTimeout(timer);const b=body();if(b===sent)return;busy=true;tell('正在同步⋯⋯');
+async function push(){if(!NET?.api||busy)return;clearTimeout(timer);const b=body();if(b===sent)return;busy=true;tell('正在同步⋯⋯');
  try{const o=clean(JSON.parse(await call('sync',NET.key,b))),was=JSON.stringify(clean(S));sent=b;S=merge(S,o);S.open=o.open;local();tell('已同步給老師。');if($('.hero')&&JSON.stringify(clean(S))!==was)home()}
  catch(e){tell(e.said?e.message:'還沒同步。連上網路後會自動再傳。');timer=setTimeout(push,20000)}
  busy=false;if(sent===b&&body()!==b)later(1200)}
